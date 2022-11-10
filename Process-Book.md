@@ -40,6 +40,9 @@ All data processing is done in [/data_processing](https://github.com/benpm/moviz
 
 The scatterplot view is the first thing we used to look at the data. We realized that the distribution of scores between IMDb, rotten tomatoes tomatometer and rotten tomatoes audience are very different. Tomatometer is extremely uniform.
 
+We also noticed irregularities in the budget data. As shown below there is some aggressive rounding of film budget:
+![](2022-11-10-10-06-56.png)
+
 # Design Evolution
 > *What are the different visualizations you considered? Justify the design decisions you made using the perceptual and design principles you learned in the course. Did you deviate from your proposal?*
 
