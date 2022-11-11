@@ -8,6 +8,8 @@ We think that rather than letting user search through uninteresting visualizatio
 # Related Work
 > *Anything that inspired you, such as a paper, a web site, visualizations we discussed in class, etc.*
 
+We were inspired by many different film visualizations that we've seen, such as [Movie Colors](https://happycoding.io/gallery/movie-colors/index), as well as visualization techniques we were introduced to in different forms in class, such as heatmaps and stacked area charts.
+
 # Questions
 > *What questions are you trying to answer? How did these questions evolve over the course of the project? What new questions did you consider in the course of your analysis?*
 
@@ -51,5 +53,24 @@ We initially started with a rectangular heatmap design, but later decided that a
 # Implementation
 > *Describe the intent and functionality of the interactive visualizations you implemented. Provide clear and well-referenced images showing the key design and interaction elements.*
 
+## Scatterplot
+The intent of the scatterplot is to visualize the distribution of films on various axes such as budget, profit, various ratings, release date, etc. The scatterplot is navigable through the use of zooming and panning. Users can also hover over data points to get detailed information on individual films, which makes it a good tool for discovering films, especially outliers.
+
+## Heatmap
+The heatmap is intended to give a more density-focused view on similar axes to the scatterplot. This allows the user to get a more high-level description of the distribution of films on several different metrics.
+
+## Production Company Market Share
+...
+
+## Oscars Genre Distribution
+...
+
+
 # Evaluation
 > *What did you learn about the data by using your visualizations? How did you answer your questions? How well does your visualization work, and how could you further improve it?*
+
+## Scatterplot
+We learned a huge amount about our data through the scatterplot view, including but not limited to:
+- Our data set has only approximate figures for budget and profit, rounding off many digits of accuracy
+- The Rotten Tomatoes "Tomatometer" metric is significantly more well-distributed than the other ratings metrics, IMDb score and Rotten Tomatoes audience score.
+- There are some very poorly rated films nominated for the Oscars.
