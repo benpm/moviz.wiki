@@ -48,6 +48,16 @@ We also noticed irregularities in the budget data. As shown below there is some 
 # Design Evolution
 > *What are the different visualizations you considered? Justify the design decisions you made using the perceptual and design principles you learned in the course. Did you deviate from your proposal?*
 
+## Sketches
+![](./imgs/-000.png)
+![](./imgs/-001.png)
+![](./imgs/-002.png)
+![](./imgs/-003.png)
+![](./imgs/-004.png)
+![](./imgs/-005.png)
+![](./imgs/-006.png)
+![](./imgs/-007.png)
+
 We initially started with a rectangular heatmap design, but later decided that a hexagonal design would be more interesting.
 
 # Implementation
