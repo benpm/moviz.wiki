@@ -67,11 +67,20 @@ We also noticed irregularities in the budget data. As shown below there is some 
 
 We initially started with a rectangular heatmap design, but later decided that a hexagonal design would be more interesting.
 
+### Scatterplot
+The largest divergence from our original designs was the scatterplot. In the images above, we show the scatterplot as a typical dots-on-a-plane plot. After our discussion with our assigned TA, we decided that the high degree of overlapping was undesirable, so we decided to attempt a semantic zooming approach. We achieved this by coalescing dense regions of circles into larger circles when the user is more zoomed out:
+![](2022-11-22-23-38-37.png)
+
+We decided to pre-compute the entirety of the grouped scatterplot out of fear of performance issues. We achieved this by writing a Python script that loaded all the data and performed one physics simulation per zoom level per combination of axes, then saved everything out to a CSV.
+
+
 ## Implementation
 > *Describe the intent and functionality of the interactive visualizations you implemented. Provide clear and well-referenced images showing the key design and interaction elements.*
 
 ### Scatterplot
 The intent of the scatterplot is to visualize the distribution of films on various axes such as budget, profit, various ratings, release date, etc. The scatterplot is navigable through the use of zooming and panning. Users can also hover over data points to get detailed information on individual films, which makes it a good tool for discovering films, especially outliers.
+
+The second iteration of the scatterplot involved collapsing dense regions of data points (circles) into larger circles as part of a semantic-zooming scheme.
 
 ### Heatmap
 The heatmap is intended to give a more density-focused view on similar axes to the scatterplot. This allows the user to get a more high-level description of the distribution of films on several different metrics.
