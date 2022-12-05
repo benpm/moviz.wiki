@@ -28,6 +28,8 @@ There are multiple things we are trying to convey through our visualization:
 - How have different measures of success, measured together, changed for films over the decades?
 - What relationship do measures of financial success and measures of popularity share among films over the years?
 
+These questions evolved as we discovered new aspects of our data, as well as decided to add more functionality. For example, as we realized that the combined metric of profit might be a more direct indicator of success than revenue, we began investigating the relationship between profit and other measures of success, such as ratings. This revealed new outliers in the data.
+
 ## Data
 > *Source, scraping method, cleanup, etc.*
 
@@ -36,25 +38,32 @@ There are three data sets that we are using as our raw data sources:
 - https://www.kaggle.com/datasets/danielgrijalvas/movies
 - https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset
 
-All data processing is done in [/data_processing](https://github.com/benpm/moviz/tree/main/data_processing) using pandas. These are the operations that are performed on the data:
+All data processing is done in [/data_processing](https://github.com/benpm/moviz/tree/main/data_processing) using pandas. These are the primary operations that are performed on the data:
 - Remove all rows from the main movie dataset without corresponding rotten tomatoes scores
 - Remove all rows without one or more of the following fields: `"released", "budget", "gross", "score", "year", "genre", "company"`
 - Remove all duplicates of name and year
 - Determine the oscar status of each film in the remaining table and assign that to a new field
 - Count oscar nominations for each film and add it to a new field
+- Compute profit from budget and revenue
+- Combine similar production company names using fuzzy string matching
+- Add inflation-adjusted versions of monetary fields
+
+Later, when we decided to utilize semantic zooming in our scatterplot, we also wrote a script ([simulate.py](https://github.com/benpm/moviz/tree/main/data_processing/simulate.py)) for taking the scatterplot dots and performing basics physics simulation and hierarchical combination of near points.
 
 
 ## Exploratory Data Analysis
 > *What visualizations did you use to initially look at your data? What insights did you gain? How did these insights inform your design?*
 
-The scatterplot view is the first thing we used to look at the data. We realized that the distribution of scores between IMDb, rotten tomatoes tomatometer and rotten tomatoes audience are very different. Tomatometer is extremely uniform.
+The scatterplot view was the first used to visualize the data. We realized that the distribution of scores between IMDb, rotten tomatoes tomatometer and rotten tomatoes audience are very different. Tomatometer is extremely uniform.
 
 We also noticed irregularities in the budget data. As shown below there is some aggressive rounding of film budget:
 ![](2022-11-10-10-06-56.png)
 
-The next quirk of the data we noticed was a nearly linear correlation between the three score metrics:
+The next quirk of the data we noticed was a nearly linear correlation between the three score metrics, which was most visible within the heatmap view:
 
 ![](2022-12-04-15-46-59.png)
+
+Another thing we noticed was that monetary metrics such as budget, revenue, and profit were very fit for logarithmic scaling. We used this information to inform our choice of axis scaling.
 
 ## Design Evolution
 > *What are the different visualizations you considered? Justify the design decisions you made using the perceptual and design principles you learned in the course. Did you deviate from your proposal?*
@@ -150,16 +159,28 @@ In this plot, the inclusion of nominations without wins can be enabled or disabl
 ## Evaluation
 > *What did you learn about the data by using your visualizations? How did you answer your questions? How well does your visualization work, and how could you further improve it?*
 
+We were able to answer our initial questions and more through the implementation of many different highly interactive views on the large dataset. 
+
+Our visualization provides a wide variety of tools for learning about the film industry and discovering interesting outliers on many different axes. However, further improvements could certainly be made in several areas:
+
+- Our dataset was relatively small: only about 4000 films. Using a larger dataset would allow us to draw more confident conclusions, but would certainly cause performance issues with our current implementation. If we chose to use a larger one, we would have to optimize significant parts of our code.
+- There are several visual issues that could be improved. Mainly, circles in the scatterplot often overlap due to the way in which we generate and display the data. To improve this we would implement dynamic physics to the data to accommodate different screen sizes.
+- Tooltips for individuals films would benefit greatly from additional information such as posters and descriptions. This would give the tool a much more viable film discovery usage.
+- Plots could have a more shared interactivity. For example, hovering on the heatmap could highlight films contained within a cell on the scatterplot.
+
 ### Scatterplot
 We learned a huge amount about our data through the scatterplot view, including but not limited to:
 - Our data set has only approximate figures for budget and profit, rounding off many digits of accuracy
 - The Rotten Tomatoes "Tomatometer" metric is significantly more well-distributed than the other ratings metrics, IMDb score and Rotten Tomatoes audience score.
 - There are some very poorly rated films nominated for the Oscars.
 
-
 ### Heatmap
 Through the heatmap we were able to learn the relationships between various metrics, such as:
 
 - All rating scales have a more-or-less linear relationship with each other:
   ![](2022-12-04-15-46-59.png)
-- 
+- Number of oscar nominations have a strong relationship with runtime:
+  ![](2022-12-04-16-07-56.png)
+
+### Oscar Genres
+The Oscar genres stacked bar chart was very informative with respect to how the popularity of various genres within the Oscars has changed over the years. For example, no fantasy film has earned an Oscar since 1999 (Sleepy Hollow).
